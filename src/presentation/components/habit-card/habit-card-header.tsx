@@ -17,6 +17,8 @@ interface HabitCardHeaderProps {
   streak?: number;
   schedule?: Schedule;
   completedKeys?: string[];
+  /** Leaves room for the desktop check button rendered over the header. */
+  reserveActionSpace?: boolean;
 }
 
 export function HabitCardHeader({
@@ -25,6 +27,7 @@ export function HabitCardHeader({
   streak,
   schedule,
   completedKeys = [],
+  reserveActionSpace = false,
 }: HabitCardHeaderProps) {
   const { t } = useI18n();
   const unit = schedule ? streakUnitForSchedule(schedule) : "days";
@@ -50,6 +53,9 @@ export function HabitCardHeader({
         ) : null
       ) : streak !== undefined && streak > 0 ? (
         <StreakBadge streak={streak} unit={unit as "days" | "weeks"} />
+      ) : null}
+      {reserveActionSpace ? (
+        <span className="hidden size-8 shrink-0 md:block" aria-hidden />
       ) : null}
       <ChevronRightIcon
         className="size-4 shrink-0 text-muted-foreground/70"

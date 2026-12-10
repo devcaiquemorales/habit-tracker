@@ -55,12 +55,14 @@ export function HabitHeatmap({
   };
 
   const weekColumnGap =
-    density === "large" ? "gap-[3px] sm:gap-1" : "gap-[2px]";
+    density === "large"
+      ? "gap-[3px] sm:gap-1 lg:gap-[5px]"
+      : "gap-[2px] lg:gap-[3px]";
 
   return (
     <div
       ref={scrollRef}
-      className="scrollbar-hidden [touch-action:pan-x_pan-y] overflow-x-auto overscroll-x-contain"
+      className="max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden [touch-action:pan-x_pan-y] overflow-x-auto overscroll-x-contain md:pb-1.5 md:[scrollbar-width:thin]"
     >
       <div className="flex w-max flex-row items-end gap-2 sm:gap-2.5">
         {months.map((month) => (

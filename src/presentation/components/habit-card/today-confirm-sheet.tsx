@@ -62,7 +62,8 @@ export function TodayConfirmSheet({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <BottomSheetContent compact onDismiss={() => onOpenChange(false)}>
         <div className="mx-auto w-full max-w-xl px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6">
-          <DialogHeader>
+          {/* Right padding keeps a long name clear of the desktop close button. */}
+          <DialogHeader className="md:pr-8">
             <DialogTitle className="flex items-center gap-2">
               <span
                 className={cn("size-2 shrink-0 rounded-full", indicatorClass)}
@@ -110,18 +111,18 @@ export function TodayConfirmSheet({
             ) : null}
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-2">
+          <div className="mt-5 grid grid-cols-2 gap-2 md:flex md:justify-end">
             <Button
               type="button"
               variant="secondary"
-              className="h-11 rounded-full"
+              className="h-11 rounded-full md:h-9 md:w-auto md:min-w-28"
               onClick={() => onOpenChange(false)}
             >
               {t("common.cancel")}
             </Button>
             <Button
               type="button"
-              className="h-11 rounded-full"
+              className="h-11 rounded-full md:h-9 md:w-auto md:min-w-28"
               onClick={onConfirm}
             >
               {t(isDone ? "common.removeEntry" : "updateActivity.markCompleted")}

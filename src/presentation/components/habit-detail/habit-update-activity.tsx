@@ -128,9 +128,9 @@ export function HabitUpdateActivity({
     >
       <div
         ref={scrollRef}
-        className="scrollbar-hidden overflow-x-auto overscroll-x-contain"
+        className="scrollbar-hidden overflow-x-auto overscroll-x-contain lg:overflow-visible"
       >
-        <div className="flex gap-0.5">
+        <div className="flex gap-0.5 lg:grid lg:grid-cols-7 lg:gap-1">
           {days.map((d) => {
             const key = toLocalDateKey(d);
             const selectable = isUpdateActivitySelectable(
@@ -162,7 +162,7 @@ export function HabitUpdateActivity({
                       : formatUtcDateKeyLong(key, locale)
                 }
                 className={cn(
-                  "flex min-w-11 flex-1 flex-col items-center gap-1.5 rounded-xl py-2 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "flex min-w-11 flex-1 flex-col items-center gap-1.5 rounded-xl py-2 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 lg:min-w-0",
                   !selectable && "cursor-not-allowed opacity-35",
                   selected && selectable
                     ? "bg-foreground/8"

@@ -8,6 +8,8 @@ import {
   useRef,
 } from "react";
 
+import { matchesDesktopPointer } from "@/presentation/lib/media-queries";
+
 const HOLD_MS = 450;
 const MOVE_TOLERANCE_PX = 10;
 /** Long enough to swallow the click the browser fires when the finger lifts. */
@@ -50,6 +52,9 @@ export function useLongPress(onLongPress: () => void) {
     return {
       onPointerDown: (event: PointerEvent<HTMLElement>) => {
         if (!event.isPrimary || event.button !== 0) return;
+        // Wide mouse layouts show an explicit check button instead of a hold.
+        // Narrow windows and tablets with a trackpad still need the hold.
+        if (event.pointerType === "mouse" && matchesDesktopPointer()) return;
         const state = press.current;
         state.element = event.currentTarget;
         state.originX = event.clientX;

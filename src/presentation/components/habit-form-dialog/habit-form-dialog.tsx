@@ -160,7 +160,7 @@ function HabitFormDialogFields({
       onSubmit={(e) => void handleSubmit(e)}
       className="flex min-h-0 flex-1 flex-col"
     >
-      <DialogHeader className="mx-auto w-full max-w-xl shrink-0 px-5 pb-4 pr-5 sm:px-6">
+      <DialogHeader className="mx-auto w-full max-w-xl shrink-0 px-5 pb-4 sm:px-6 md:pr-12">
         <DialogTitle>
           {title}
         </DialogTitle>
@@ -211,7 +211,7 @@ function HabitFormDialogFields({
       </div>
 
       <div
-        className="grid shrink-0 grid-cols-2 gap-2 border-t border-border bg-popover px-5 py-4 sm:px-6"
+        className="grid shrink-0 grid-cols-2 gap-2 border-t border-border bg-popover px-5 py-4 sm:px-6 md:flex md:justify-end"
         style={{
           paddingBottom: "max(1rem, env(safe-area-inset-bottom))",
         }}
@@ -221,7 +221,7 @@ function HabitFormDialogFields({
             type="button"
             variant="secondary"
             disabled={saving}
-            className="h-11 rounded-full"
+            className="h-11 rounded-full md:h-9 md:w-auto md:min-w-28"
             onClick={() => triggerInteractionFeedback({ haptic: false })}
           >
             {t("common.cancel")}
@@ -234,7 +234,7 @@ function HabitFormDialogFields({
             mode === "create" ? t("common.creating") : t("common.saving")
           }
           disabled={!submitEnabled}
-          className="h-11 rounded-full"
+          className="h-11 rounded-full md:h-9 md:w-auto md:min-w-28"
         >
           {mode === "create"
             ? t("habitForm.createHabit")

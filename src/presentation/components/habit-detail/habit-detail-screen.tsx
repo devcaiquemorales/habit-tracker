@@ -110,71 +110,81 @@ export function HabitDetailScreen({
 
   return (
     <>
-      <main className="mx-auto flex min-h-dvh max-w-3xl flex-col pr-[calc(1rem+env(safe-area-inset-right,0px))] pb-[calc(5rem+env(safe-area-inset-bottom,0px))] pl-[calc(1rem+env(safe-area-inset-left,0px))] md:pr-[calc(1.5rem+env(safe-area-inset-right,0px))] md:pl-[calc(1.5rem+env(safe-area-inset-left,0px))] tablet:pr-[calc(1.5rem+env(safe-area-inset-right,0px))] tablet:pl-[calc(1.5rem+env(safe-area-inset-left,0px))] lg:pr-[calc(2rem+env(safe-area-inset-right,0px))] lg:pl-[calc(2rem+env(safe-area-inset-left,0px))]">
+      <main className="mx-auto flex min-h-dvh max-w-3xl flex-col pr-[calc(1rem+env(safe-area-inset-right,0px))] pb-[calc(5rem+env(safe-area-inset-bottom,0px))] pl-[calc(1rem+env(safe-area-inset-left,0px))] md:pr-[calc(1.5rem+env(safe-area-inset-right,0px))] md:pl-[calc(1.5rem+env(safe-area-inset-left,0px))] lg:max-w-5xl lg:pr-[calc(2rem+env(safe-area-inset-right,0px))] lg:pl-[calc(2rem+env(safe-area-inset-left,0px))] xl:max-w-6xl tablet:pr-[calc(1.5rem+env(safe-area-inset-right,0px))] tablet:pl-[calc(1.5rem+env(safe-area-inset-left,0px))]">
         <HabitDetailHeader
           habitName={habit.name}
           onEdit={() => {
             setEditFormResetKey((k) => k + 1);
             setEditOpen(true);
           }}
+          onDelete={() => {
+            triggerInteractionFeedback({ haptic: false });
+            setDeleteOpen(true);
+          }}
         />
 
         <div
-          className={`mx-auto flex w-full max-w-3xl flex-col ${SECTION_GAP} pt-6`}
+          className={`mx-auto flex w-full max-w-3xl flex-col ${SECTION_GAP} pt-6 lg:grid lg:max-w-none lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-8`}
         >
-          <HabitDetailInfo
-            colorVariant={habit.colorVariant}
-            streak={habit.streak}
-            schedule={habit.schedule}
-            completedKeys={stripCompletedKeys}
-            scheduleLabel={scheduleLabel}
-            todayStatusLabel={todayLabel}
-            todayStatusKind={todayStatusKind}
-          />
+          <div className={`flex min-w-0 flex-col ${SECTION_GAP}`}>
+            <HabitDetailInfo
+              colorVariant={habit.colorVariant}
+              streak={habit.streak}
+              schedule={habit.schedule}
+              completedKeys={stripCompletedKeys}
+              scheduleLabel={scheduleLabel}
+              todayStatusLabel={todayLabel}
+              todayStatusKind={todayStatusKind}
+            />
 
-          <HabitDetailHeatmap
-            schedule={habit.schedule}
-            colorVariant={habit.colorVariant}
-            data={heatmapData}
-            selectedDateKey={activitySelectedKey}
-            onDateSelect={handleHeatmapDateSelect}
-          />
+            <HabitDetailHeatmap
+              schedule={habit.schedule}
+              colorVariant={habit.colorVariant}
+              data={heatmapData}
+              selectedDateKey={activitySelectedKey}
+              onDateSelect={handleHeatmapDateSelect}
+            />
 
-          {persistenceError ? (
-            <p
-              className="text-sm text-destructive"
-              role="alert"
-              aria-live="polite"
-            >
-              {persistenceError}
-            </p>
-          ) : null}
+            {persistenceError ? (
+              <p
+                className="text-sm text-destructive"
+                role="alert"
+                aria-live="polite"
+              >
+                {persistenceError}
+              </p>
+            ) : null}
+          </div>
 
-          <HabitUpdateActivity
-            guardedKeys={guardedKeys}
-            colorVariant={habit.colorVariant}
-            schedule={habit.schedule}
-            completedKeys={stripCompletedKeys}
-            days={activityWindowDays}
-            selectedKey={activitySelectedKey}
-            onSelectedKeyChange={setActivitySelectedKey}
-            onMarkCompleted={handleMarkPastDay}
-            onRemoveEntry={handleRemovePastDay}
-            logActionPending={logActionPending}
-          />
+          <div
+            className={`flex min-w-0 flex-col ${SECTION_GAP} lg:sticky lg:top-6`}
+          >
+            <HabitUpdateActivity
+              guardedKeys={guardedKeys}
+              colorVariant={habit.colorVariant}
+              schedule={habit.schedule}
+              completedKeys={stripCompletedKeys}
+              days={activityWindowDays}
+              selectedKey={activitySelectedKey}
+              onSelectedKeyChange={setActivitySelectedKey}
+              onMarkCompleted={handleMarkPastDay}
+              onRemoveEntry={handleRemovePastDay}
+              logActionPending={logActionPending}
+            />
 
-          <div>
-            <Button
-              type="button"
-              variant="ghost"
-              className="h-11 w-full justify-center rounded-full text-sm font-medium text-destructive hover:bg-destructive/10 hover:text-destructive sm:w-auto md:h-9"
-              onClick={() => {
-                triggerInteractionFeedback({ haptic: false });
-                setDeleteOpen(true);
-              }}
-            >
-              {t("habitDetail.deleteHabit")}
-            </Button>
+            <div className="lg:hidden">
+              <Button
+                type="button"
+                variant="ghost"
+                className="h-11 w-full justify-center rounded-full text-sm font-medium text-destructive hover:bg-destructive/10 hover:text-destructive sm:w-auto md:h-9"
+                onClick={() => {
+                  triggerInteractionFeedback({ haptic: false });
+                  setDeleteOpen(true);
+                }}
+              >
+                {t("habitDetail.deleteHabit")}
+              </Button>
+            </div>
           </div>
         </div>
       </main>

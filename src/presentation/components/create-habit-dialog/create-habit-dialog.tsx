@@ -11,31 +11,38 @@ type CreateHabitDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   hideAddButton?: boolean;
+  /** Keeps the FAB on desktop, where the header's create button is missing. */
+  showAddButtonOnDesktop?: boolean;
 };
 
 export function CreateHabitDialog({
   open,
   onOpenChange,
   hideAddButton,
+  showAddButtonOnDesktop = false,
 }: CreateHabitDialogProps) {
   const { createHabit } = useDashboardMutations();
   const [formResetKey, setFormResetKey] = useState(0);
+  const [wasOpen, setWasOpen] = useState(open);
 
-  const handleOpenChange = (next: boolean) => {
-    if (next) setFormResetKey((k) => k + 1);
-    onOpenChange(next);
-  };
+  // Reset whenever the dialog opens, however it was opened. Resetting on open
+  // (not close) keeps the form intact while the exit animation plays.
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setFormResetKey((k) => k + 1);
+  }
 
   return (
     <HabitFormDialog
       mode="create"
       open={open}
-      onOpenChange={handleOpenChange}
+      onOpenChange={onOpenChange}
       formResetKey={formResetKey}
       trigger={
         <AddHabitFAB
           className={cn(
             "transition-[transform,opacity] duration-200",
+            !showAddButtonOnDesktop && "md:hidden",
             hideAddButton && "pointer-events-none scale-0 opacity-0",
           )}
         />

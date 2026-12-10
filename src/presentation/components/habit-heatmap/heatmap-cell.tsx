@@ -7,16 +7,16 @@ export type { CellStatus };
 export type HeatmapCellSize = "default" | "comfortable" | "large";
 
 const SIZE_CLASS: Record<HeatmapCellSize, string> = {
-  default: "h-3 w-3",
+  default: "h-3 w-3 md:h-3.5 md:w-3.5 lg:h-4 lg:w-4",
   comfortable: "h-3.5 w-3.5 sm:h-4 sm:w-4",
-  large: "h-4 w-4 sm:h-[18px] sm:w-[18px] md:h-5 md:w-5 tablet:h-5 tablet:w-5",
+  large: "h-4 w-4 sm:h-[18px] sm:w-[18px] md:h-5 md:w-5 tablet:h-5 tablet:w-5 lg:h-6 lg:w-6 xl:h-7 xl:w-7",
 };
 
 /** Dot sizes that sit centered inside a padding cell — one step below the cell size. */
 const PADDING_DOT_CLASS: Record<HeatmapCellSize, string> = {
-  default: "h-[3px] w-[3px]",
+  default: "h-[3px] w-[3px] lg:h-1 lg:w-1",
   comfortable: "h-1 w-1",
-  large: "h-[5px] w-[5px]",
+  large: "h-[5px] w-[5px] lg:h-1.5 lg:w-1.5",
 };
 
 interface HeatmapCellProps {
@@ -37,9 +37,9 @@ interface HeatmapCellProps {
 }
 
 const LOCK_CLASS: Record<HeatmapCellSize, string> = {
-  default: "size-2",
+  default: "size-2 lg:size-2.5",
   comfortable: "size-2.5",
-  large: "size-2.5 sm:size-3",
+  large: "size-2.5 sm:size-3 xl:size-3.5",
 };
 
 export function HeatmapCell({

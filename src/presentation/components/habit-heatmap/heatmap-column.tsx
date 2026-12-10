@@ -57,7 +57,13 @@ export function HeatmapColumn({
   const weekly = isWeeklyTargetSchedule(schedule);
 
   return (
-    <div className="flex flex-col gap-[2px]">
+    <div
+      className={
+        cellSize === "large"
+          ? "flex flex-col gap-[2px] lg:gap-[5px]"
+          : "flex flex-col gap-[2px] lg:gap-[3px]"
+      }
+    >
       {week.map((cell, dayIndex) => {
         if (cell.date === null) {
           // Renders as a tiny dot — see HeatmapCell's monthPadding branch.

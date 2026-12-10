@@ -61,7 +61,7 @@ export function SortableHabitCard({
         className={cn(
           isReordering &&
             !isDragging &&
-            "motion-safe:[animation:ios-wiggle_0.17s_ease-in-out_infinite_alternate]",
+            "motion-safe:max-md:[animation:ios-wiggle_0.17s_ease-in-out_infinite_alternate]",
           isReordering && "pointer-events-none",
         )}
       >

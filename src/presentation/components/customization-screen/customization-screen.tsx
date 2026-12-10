@@ -94,7 +94,7 @@ export function CustomizationScreen({
   return (
     <main
       className={cn(
-        "mx-auto flex min-h-dvh max-w-lg flex-col",
+        "mx-auto flex min-h-dvh w-full max-w-lg flex-col lg:max-w-4xl",
         "pb-[calc(2rem+env(safe-area-inset-bottom,0px))]",
         "pl-[calc(1rem+env(safe-area-inset-left,0px))]",
         "pr-[calc(1rem+env(safe-area-inset-right,0px))]",
@@ -103,7 +103,7 @@ export function CustomizationScreen({
       )}
     >
       <header className="sticky top-0 z-10 -mx-4 bg-background/90 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pb-3 backdrop-blur-md supports-backdrop-filter:bg-background/75 md:-mx-6 tablet:-mx-6">
-        <div className="mx-auto grid max-w-lg grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2 px-4 md:px-6 tablet:px-6">
+        <div className="mx-auto grid max-w-lg grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2 px-4 md:px-6 tablet:px-6 lg:flex lg:max-w-4xl lg:gap-3 lg:pt-6">
           <Link
             href="/"
             prefetch
@@ -114,13 +114,13 @@ export function CustomizationScreen({
           >
             <ArrowLeft className="h-5 w-5" aria-hidden />
           </Link>
-          <h1 className="min-w-0 truncate text-center text-lg font-semibold tracking-tight text-foreground">
+          <h1 className="min-w-0 truncate text-center text-lg font-semibold tracking-tight text-foreground lg:text-left lg:text-2xl">
             {t("settings.title")}
           </h1>
         </div>
       </header>
 
-      <div className="flex flex-1 flex-col gap-6 pt-4">
+      <div className="flex flex-1 flex-col gap-6 pt-4 lg:gap-10 lg:pt-8">
         <form onSubmit={(e) => void handleSubmit(e)}>
           <SettingsSection title={t("settings.profileSection")} icon={User}>
             <div className="flex flex-col gap-4">
@@ -185,7 +185,7 @@ export function CustomizationScreen({
                 loading={saving}
                 loadingText={t("settings.saving")}
                 disabled={!canSave}
-                className="h-11 w-full rounded-full md:h-9"
+                className="h-11 w-full rounded-full md:h-9 lg:w-auto lg:self-end lg:px-5"
               >
                 {saved ? (
                   <>
